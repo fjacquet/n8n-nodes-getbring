@@ -49,13 +49,13 @@
     ]
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.7",
-    "@n8n/node-cli": "0.56.4",
-    "@vitest/coverage-v8": "5.1.0",
-    "eslint": "9.39.5",
-    "release-it": "21.1.2",
+    "@biomejs/biome": "2.6.12",
+    "@n8n/node-cli": "1.7.4",
+    "@vitest/coverage-v8": "5.1.2",
+    "eslint": "10.17.0",
+    "release-it": "21.3.0",
     "typescript": "6.0.3",
-    "vitest": "5.1.0"
+    "vitest": "5.1.2"
   },
   "peerDependencies": {
     "n8n-workflow": "*"

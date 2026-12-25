@@ -3,44 +3,12 @@
 # `n8n-node lint` forbids `overrides`. Exact versions + expiry: re-evaluated on every bump.
 
 [[PackageOverrides]]
-name = "qs"
-version = "6.16.0"
-ecosystem = "npm"
-vulnerability.ignore = true
-effectiveUntil = 2026-12-31
-reason = "Dev-only, pinned by @n8n/backend-network (via @n8n/node-cli); not shipped"
-
-[[PackageOverrides]]
-name = "stream-json"
-version = "1.9.1"
-ecosystem = "npm"
-vulnerability.ignore = true
-effectiveUntil = 2026-12-31
-reason = "Dev-only, pinned by @n8n/backend-common (via @n8n/node-cli); not shipped"
-
-[[PackageOverrides]]
 name = "uuid"
 version = "10.0.0"
 ecosystem = "npm"
 vulnerability.ignore = true
 effectiveUntil = 2026-12-31
 reason = "Dev-only, required ^10 by @langchain/classic and @langchain/community (via @n8n/node-cli); not shipped"
-
-[[PackageOverrides]]
-name = "basic-ftp"
-version = "5.3.1"
-ecosystem = "npm"
-vulnerability.ignore = true
-effectiveUntil = 2026-12-31
-reason = "via release-it proxy-agent; dev-only, not shipped; remove when pin is bumped upstream"
-
-[[PackageOverrides]]
-name = "zod"
-version = "3.25.76"
-ecosystem = "npm"
-vulnerability.ignore = true
-effectiveUntil = 2026-12-31
-reason = "peer via host n8n-workflow; not shipped; remove when pin is bumped upstream"
 
 [[IgnoredVulns]]
 id = "GHSA-3g3m-2fjr-6pw4"
@@ -62,26 +30,6 @@ backport exists for the 3.x/5.x/10.x lines still required by eslint, filelist, t
 Dev-only lint/build toolchain. Not reachable: patterns come from repo-owned config files, never
 from untrusted input, and the worst case is a hung local build. Re-check at expiry; drop once
 the toolchain parents accept minimatch >=11.0.1.
-"""
-
-[[IgnoredVulns]]
-id = "GHSA-gcqx-w48m-w2h4"
-ignoreUntil = 2027-01-30
-reason = """
-deepmerge mergeObject() prototype poisoning (OSV last_affected 4.3.1, which is the newest
-release, so no patched version exists). Dev-only: root -> @rollup/plugin-node-resolve -> deepmerge ^4.2.2,
-used at build time on repo-owned rollup options. Not reachable: no untrusted object is ever merged.
-Re-check at expiry; drop when deepmerge ships a fix or the plugin stops depending on it.
-"""
-
-[[IgnoredVulns]]
-id = "GHSA-c6wh-w8c3-cv3g"
-ignoreUntil = 2027-01-15
-reason = """
-Dev-only build tooling: @n8n/node-cli pins rimraf 6.0.1 exactly, which pulls glob 11.1.0 / minimatch 10.2.6
-(fixes need glob >=14.0.6 / minimatch >=11.0.8). Community-node packages may not use npm overrides (n8n-node lint
-rule no-overrides-field). Not shipped in the published node; patterns come from repo-owned build scripts, never
-untrusted input. Drop once @n8n/node-cli releases a rimraf >=6.1.4 pin.
 """
 
 [[IgnoredVulns]]
