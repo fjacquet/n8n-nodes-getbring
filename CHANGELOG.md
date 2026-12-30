@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+## 0.2.0 — 2026-12-30
+
+### Changed
+
+- No change to the published node. Dev tooling lockfile refreshed; `minimatch` moves to 11.0.31 (GHSA-p9q2-3w37-w9wr).
+
 ## 0.1.4 — 2026-12-18
 
 ### Changed
